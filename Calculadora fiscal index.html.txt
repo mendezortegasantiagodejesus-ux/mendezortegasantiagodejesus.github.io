@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBtis 148 - Ajuste Anual por Inflación</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+    color:#333;
+}
+
+/* PORTADA */
+
+#portada{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#0d47a1,#1565c0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.portada-card{
+    width:750px;
+    max-width:90%;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.portada-card h1{
+    color:#0d47a1;
+    margin-bottom:10px;
+}
+
+.portada-card h2{
+    color:#444;
+    margin-bottom:20px;
+}
+
+.portada-card p{
+    margin:10px 0;
+    line-height:1.6;
+}
+
+.portada-card button{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#1565c0;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.portada-card button:hover{
+    background:#0d47a1;
+}
+
+/* ENCABEZADO */
+
+.header{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+.header h1{
+    font-size:2rem;
+}
+
+.contenedor{
+    display:flex;
+    justify-content:center;
+}
+
+.calculadora{
+    width:700px;
+    max-width:100%;
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#0d47a1;
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#1565c0;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.formula{
+    margin-top:15px;
+    padding:12px;
+    background:#e3f2fd;
+    border-left:4px solid #1565c0;
+    border-radius:6px;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#f1f8e9;
+    border-left:5px solid #43a047;
+    padding:15px;
+    border-radius:8px;
+}
+
+.resultado h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.descripcion{
+    margin-top:25px;
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.descripcion h2{
+    text-align:center;
+}
+
+.descripcion ul{
+    margin-left:20px;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<div id="portada">
+
+    <div class="portada-card">
+
+        <h1>CBtis 148</h1>
+
+        <h2>Calculadora de Ajuste Anual por Inflación</h2>
+
+        <hr><br>
+
+        <p><strong>Materia:</strong> Determina las Contribuciones de Personas Morales</p>
+
+        <p><strong>Tema:</strong> Ajuste Anual por Inflación</p>
+
+        <p><strong>Propósito:</strong> Calcular el ajuste anual por inflación para determinar si corresponde un ajuste acumulable o deducible.</p>
+
+        <p><strong>Datos utilizados:</strong> Promedio de créditos, promedio de deudas e INPC de los ejercicios comparados.</p>
+
+        <p><strong>Docente:</strong> José Encarnación Ortiz</p>
+
+        <p><strong>Institución:</strong> CBtis 148</p>
+
+        <p><strong>Ciclo Escolar:</strong> 2025 - 2026</p>
+
+        <button onclick="mostrarCalculadora()">
+            Entrar a la Calculadora
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CALCULADORA -->
+
+<div class="header">
+    <h1>CBtis 148</h1>
+    <p>Calculadora de Ajuste Anual por Inflación</p>
+</div>
+
+<div class="contenedor">
+
+    <div class="calculadora">
+
+        <h2>Datos para el cálculo</h2>
+
+        <label>Promedio de Créditos</label>
+        <input type="number" id="creditos">
+
+        <label>Promedio de Deudas</label>
+        <input type="number" id="deudas">
+
+        <label>INPC Año Actual</label>
+        <input type="number" step="0.001" id="inpcActual">
+
+        <label>INPC Año Anterior</label>
+        <input type="number" step="0.001" id="inpcAnterior">
+
+        <button onclick="calcular()">
+            Calcular Ajuste
+        </button>
+
+        <div class="formula">
+            <strong>Fórmula:</strong><br>
+            Factor = (INPC Actual / INPC Anterior) − 1
+        </div>
+
+        <div class="resultado" id="resultado">
+            <h3>Resultado</h3>
+            Ingrese los datos para realizar el cálculo.
+        </div>
+
+        <div class="descripcion">
+
+            <h2>¿Para qué sirve esta calculadora?</h2>
+
+            <ul>
+                <li><strong>Créditos:</strong> dinero que le deben a la empresa.</li>
+                <li><strong>Deudas:</strong> dinero que la empresa debe pagar.</li>
+                <li><strong>INPC Actual:</strong> índice de inflación del año actual.</li>
+                <li><strong>INPC Anterior:</strong> índice de inflación del año pasado.</li>
+                <li><strong>Resultado:</strong> determina si el ajuste anual por inflación es acumulable o deducible.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Proyecto Escolar • CBtis 148
+</div>
+
+<script>
+
+function mostrarCalculadora(){
+    document.getElementById("portada").style.display = "none";
+}
+
+function calcular(){
+
+    let creditos = parseFloat(document.getElementById("creditos").value);
+    let deudas = parseFloat(document.getElementById("deudas").value);
+    let inpcActual = parseFloat(document.getElementById("inpcActual").value);
+    let inpcAnterior = parseFloat(document.getElementById("inpcAnterior").value);
+
+    if(isNaN(creditos) || isNaN(deudas) || isNaN(inpcActual) || isNaN(inpcAnterior)){
+        alert("Por favor complete todos los campos.");
+        return;
+    }
+
+    let factor = (inpcActual / inpcAnterior) - 1;
+
+    let diferencia;
+    let ajuste;
+    let tipo;
+
+    if(deudas > creditos){
+        diferencia = deudas - creditos;
+        ajuste = diferencia * factor;
+        tipo = "Ajuste Anual Deducible";
+    }else{
+        diferencia = creditos - deudas;
+        ajuste = diferencia * factor;
+        tipo = "Ajuste Anual Acumulable";
+    }
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Resultado</h3>
+        <p><strong>Factor de ajuste:</strong> ${factor.toFixed(4)}</p>
+        <p><strong>Diferencia:</strong> $${diferencia.toLocaleString()}</p>
+        <p><strong>Tipo:</strong> ${tipo}</p>
+        <p><strong>Monto del ajuste:</strong> $${ajuste.toFixed(2)}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
